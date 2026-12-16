@@ -99,9 +99,9 @@ export default function ImageGalleryViewer({ images, altTitle = 'Rasm', classNam
     {!modalOnly && <div className={`space-y-3 ${className}`}>
       
       {/* Asosiy Rasm Va Slider */}
-      <div className="relative group rounded-3xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-xl">
+      <div className="relative group rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-xl">
         <div
-          className="relative w-full h-64 sm:h-80 md:h-96 cursor-pointer flex items-center justify-center overflow-hidden"
+          className="relative w-full h-56 sm:h-80 md:h-96 cursor-pointer flex items-center justify-center overflow-hidden"
           onClick={() => setIsOpen(true)}
         >
           <Image
@@ -125,7 +125,7 @@ export default function ImageGalleryViewer({ images, altTitle = 'Rasm', classNam
             <button
               type="button"
               onClick={handlePrev}
-              className="absolute left-3 top-1/2 -translate-y-1/2 bg-slate-900/80 hover:bg-amber-500 text-white hover:text-slate-950 w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-base backdrop-blur-md shadow-2xl transition-all border border-slate-700/80"
+              className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 bg-slate-900/80 hover:bg-amber-500 text-white hover:text-slate-950 w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center font-bold text-base backdrop-blur-md shadow-2xl transition-all border border-slate-700/80"
               title="Oldingi rasm"
             >
               ❮
@@ -133,14 +133,14 @@ export default function ImageGalleryViewer({ images, altTitle = 'Rasm', classNam
             <button
               type="button"
               onClick={handleNext}
-              className="absolute right-3 top-1/2 -translate-y-1/2 bg-slate-900/80 hover:bg-amber-500 text-white hover:text-slate-950 w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-base backdrop-blur-md shadow-2xl transition-all border border-slate-700/80"
+              className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 bg-slate-900/80 hover:bg-amber-500 text-white hover:text-slate-950 w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center font-bold text-base backdrop-blur-md shadow-2xl transition-all border border-slate-700/80"
               title="Keyingi rasm"
             >
               ❯
             </button>
 
             {/* Paginatsiya Nuqtalari (Dots) */}
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-slate-950/70 px-3.5 py-1.5 rounded-full backdrop-blur-md border border-slate-800">
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex flex-wrap justify-center max-w-[calc(100%-1.5rem)] items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-full backdrop-blur-md border border-slate-800">
               {images.map((_, idx) => (
                 <button
                   key={idx}
@@ -185,20 +185,20 @@ export default function ImageGalleryViewer({ images, altTitle = 'Rasm', classNam
     </div>}
 
       {isOpen && (
-        <div role="dialog" aria-modal="true" aria-label={`${altTitle} galereyasi`} onClick={(event) => { if (event.target === event.currentTarget) closeGallery(); }} className="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-50 flex flex-col justify-between p-4 sm:p-6">
+        <div role="dialog" aria-modal="true" aria-label={`${altTitle} galereyasi`} onClick={(event) => { if (event.target === event.currentTarget) closeGallery(); }} className="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-50 flex flex-col justify-between p-2 sm:p-6">
           
           {/* Tepa Uskunalar Paneli */}
-          <div className="flex justify-between items-center text-white z-10 bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800 shadow-2xl">
+          <div className="flex flex-wrap justify-between items-center gap-2 sm:gap-3 text-white z-10 bg-slate-900/80 p-2.5 sm:p-3.5 rounded-2xl border border-slate-800 shadow-2xl">
             <div className="text-xs font-bold text-amber-400 flex items-center gap-2">
-              <span>🖼️ Rasm {currentIndex + 1} / {images.length}</span>
+              <span>🖼️ {currentIndex + 1} / {images.length}</span>
               <span className="text-slate-400 font-normal">({Math.round(scale * 100)}%)</span>
             </div>
 
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
               <button
                 type="button"
                 onClick={handleZoomIn}
-                className="bg-slate-800 hover:bg-slate-700 text-white px-3 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm transition-all border border-slate-700"
+                className="bg-slate-800 hover:bg-slate-700 text-white px-2.5 sm:px-3 h-8 sm:h-9 rounded-xl flex items-center justify-center font-extrabold text-xs sm:text-sm transition-all border border-slate-700"
                 title="Kattalashtirish (+)"
               >
                 🔍+
@@ -206,7 +206,7 @@ export default function ImageGalleryViewer({ images, altTitle = 'Rasm', classNam
               <button
                 type="button"
                 onClick={handleZoomOut}
-                className="bg-slate-800 hover:bg-slate-700 text-white px-3 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm transition-all border border-slate-700"
+                className="bg-slate-800 hover:bg-slate-700 text-white px-2.5 sm:px-3 h-8 sm:h-9 rounded-xl flex items-center justify-center font-extrabold text-xs sm:text-sm transition-all border border-slate-700"
                 title="Kichiklashtirish (-)"
               >
                 🔍-
@@ -214,7 +214,7 @@ export default function ImageGalleryViewer({ images, altTitle = 'Rasm', classNam
               <button
                 type="button"
                 onClick={handleResetZoom}
-                className="bg-slate-800 hover:bg-slate-700 text-white px-3 h-9 rounded-xl flex items-center justify-center text-xs font-bold transition-all border border-slate-700"
+                className="bg-slate-800 hover:bg-slate-700 text-white px-2.5 sm:px-3 h-8 sm:h-9 rounded-xl flex items-center justify-center text-xs font-bold transition-all border border-slate-700"
                 title="Asl holatiga qaytarish"
               >
                 🔄 100%
@@ -222,7 +222,7 @@ export default function ImageGalleryViewer({ images, altTitle = 'Rasm', classNam
               <button
                 type="button"
                 onClick={handleRotate}
-                className="bg-slate-800 hover:bg-slate-700 text-white px-3 h-9 rounded-xl flex items-center justify-center text-xs font-bold transition-all border border-slate-700"
+                className="bg-slate-800 hover:bg-slate-700 text-white px-2.5 sm:px-3 h-8 sm:h-9 rounded-xl flex items-center justify-center text-xs font-bold transition-all border border-slate-700"
                 title="Aylantirish 90°"
               >
                 ↻ 90°
@@ -230,15 +230,16 @@ export default function ImageGalleryViewer({ images, altTitle = 'Rasm', classNam
               <button
                 type="button"
                 onClick={handleDownload}
-                className="bg-amber-500 hover:bg-amber-600 text-slate-950 px-3.5 h-9 rounded-xl flex items-center justify-center text-xs font-extrabold transition-all shadow-lg"
+                className="bg-amber-500 hover:bg-amber-600 text-slate-950 px-2.5 sm:px-3.5 h-8 sm:h-9 rounded-xl flex items-center justify-center gap-1 text-xs font-extrabold transition-all shadow-lg"
                 title="Yuklab olish"
               >
-                ⬇ Yuklab olish
+                <span>⬇</span>
+                <span className="hidden sm:inline">Yuklab olish</span>
               </button>
               <button
                 type="button"
                 onClick={closeGallery}
-                className="bg-red-600 hover:bg-red-700 text-white w-9 h-9 rounded-xl flex items-center justify-center font-bold text-base transition-all ml-2"
+                className="bg-red-600 hover:bg-red-700 text-white w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center font-bold text-sm sm:text-base transition-all sm:ml-2"
                 title="Yopish (Esc)"
               >
                 ✕
@@ -247,18 +248,18 @@ export default function ImageGalleryViewer({ images, altTitle = 'Rasm', classNam
           </div>
 
           {/* Markaziy Rasm (Zoom & Rotate Bilan) */}
-          <div className="flex-1 flex items-center justify-center overflow-hidden my-4 relative">
+          <div className="flex-1 flex items-center justify-center overflow-hidden my-2 sm:my-4 relative">
             {images.length > 1 && (
               <button
                 type="button"
                 onClick={handlePrev}
-                className="absolute left-4 bg-slate-900/90 hover:bg-amber-500 text-white hover:text-slate-950 w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-xl backdrop-blur-md z-20 transition-all border border-slate-700"
+                className="absolute left-1 sm:left-4 bg-slate-900/90 hover:bg-amber-500 text-white hover:text-slate-950 w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center font-bold text-base sm:text-xl backdrop-blur-md z-20 transition-all border border-slate-700"
               >
                 ❮
               </button>
             )}
 
-            <div className="max-w-full max-h-full flex items-center justify-center overflow-auto p-4">
+            <div className="max-w-full max-h-full flex items-center justify-center overflow-auto p-1 sm:p-4">
               <Image
                 src={getSafeImageSource(images[currentIndex]) || '/images/IIV_logo.png'}
                 alt="Fullscreen View"
@@ -279,7 +280,7 @@ export default function ImageGalleryViewer({ images, altTitle = 'Rasm', classNam
               <button
                 type="button"
                 onClick={handleNext}
-                className="absolute right-4 bg-slate-900/90 hover:bg-amber-500 text-white hover:text-slate-950 w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-xl backdrop-blur-md z-20 transition-all border border-slate-700"
+                className="absolute right-1 sm:right-4 bg-slate-900/90 hover:bg-amber-500 text-white hover:text-slate-950 w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center font-bold text-base sm:text-xl backdrop-blur-md z-20 transition-all border border-slate-700"
               >
                 ❯
               </button>
@@ -288,7 +289,7 @@ export default function ImageGalleryViewer({ images, altTitle = 'Rasm', classNam
 
           {/* Pastki Paginatsiya */}
           {images.length > 1 && (
-            <div className="flex justify-center items-center gap-2 py-2">
+            <div className="flex flex-wrap justify-center items-center gap-2 py-2 max-w-full px-2">
               {images.map((_, idx) => (
                 <button
                   key={idx}

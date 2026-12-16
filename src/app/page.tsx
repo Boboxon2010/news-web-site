@@ -5,7 +5,7 @@ import Image from 'next/image';
 import ImageGalleryViewer from '@/components/ImageGalleryViewer';
 import NewsMediaCarousel from '@/components/NewsMediaCarousel';
 import NewsVideo from '@/components/NewsVideo';
-import LoadingIndicator from '@/components/LoadingIndicator';
+import NewsCardSkeleton from '@/components/news/NewsCardSkeleton';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { getLatestNewsSummary, getStoredNewsSummary, getNewsCoverImage, NewsItem, NewsSummary } from '@/lib/dataStore';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
@@ -101,38 +101,38 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       {/* Hero Section */}
-      <section className="bg-slate-900 text-white py-20 px-6 text-center relative overflow-hidden">
-        <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-[5rem_minmax(0,1fr)_5rem] sm:grid-cols-[7rem_minmax(0,1fr)_7rem] lg:grid-cols-[10rem_minmax(0,1fr)_10rem] items-center gap-3 sm:gap-6 lg:gap-10">
-          <div className="relative mx-auto aspect-square w-full">
+      <section className="bg-slate-900 text-white py-10 sm:py-16 lg:py-20 px-4 sm:px-6 text-center relative overflow-hidden">
+        <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-2 sm:grid-cols-[7rem_minmax(0,1fr)_7rem] lg:grid-cols-[10rem_minmax(0,1fr)_10rem] items-center gap-4 sm:gap-6 lg:gap-10">
+          <div className="relative mx-auto aspect-square w-20 sm:w-full justify-self-end sm:justify-self-auto sm:order-1">
             <Image src="/images/gerb.webp" alt="O‘zbekiston Respublikasi Davlat gerbi" width={160} height={160} quality={75} loading="lazy" sizes="(max-width: 640px) 80px, (max-width: 1024px) 112px, 160px" className="h-full w-full object-contain" />
           </div>
-          <div className="space-y-4">
-            <h1 className="text-xl sm:text-3xl lg:text-5xl font-extrabold tracking-tight">
+          <div className="col-span-2 order-3 sm:col-span-1 sm:order-2 space-y-3 sm:space-y-4 min-w-0">
+            <h1 className="text-2xl sm:text-3xl lg:text-5xl font-extrabold tracking-tight break-words">
               {settings.heroTitle || "O'zbekiston Respublikasi Ichki ishlar vazirligi Xorazm akademik litseyi"}
             </h1>
-            <p className="text-slate-300 text-xs sm:text-sm lg:text-base max-w-2xl mx-auto">
+            <p className="text-slate-300 text-xs sm:text-sm lg:text-base max-w-2xl mx-auto break-words">
               {settings.heroSubtitle || "Vatanparvar va fidoyi yoshlarni tarbiyalash maskani"}
             </p>
             {settings.badgeText && (
-              <p className="inline-flex border border-amber-400/50 px-3 py-1 text-[10px] sm:text-xs font-semibold text-amber-300">
+              <p className="inline-flex max-w-full flex-wrap justify-center border border-amber-400/50 px-3 py-1 text-[10px] sm:text-xs font-semibold text-amber-300 break-words">
                 {settings.badgeText}
               </p>
             )}
           </div>
-          <div className="relative mx-auto aspect-square w-full">
+          <div className="relative mx-auto aspect-square w-20 sm:w-full justify-self-start sm:justify-self-auto order-2 sm:order-3">
             <Image src="/images/IIV_logo_trimmed.png" alt="Ichki ishlar vazirligi logotipi" width={160} height={160} quality={75} loading="lazy" sizes="(max-width: 640px) 80px, (max-width: 1024px) 112px, 160px" className="h-full w-full object-contain" />
           </div>
         </div>
       </section>
 
       {/* Yangiliklar va E'lonlar */}
-      <section className="max-w-7xl mx-auto py-12 px-6">
-        <h2 className="text-2xl font-bold mb-6 text-slate-900 dark:text-white border-l-4 border-amber-500 pl-3">
+      <section className="max-w-7xl mx-auto py-8 sm:py-12 px-4 sm:px-6">
+        <h2 className="text-xl sm:text-2xl font-bold mb-6 text-slate-900 dark:text-white border-l-4 border-amber-500 pl-3">
           So'nggi Yangiliklar va E'lonlar
         </h2>
 
         {isNewsLoading ? (
-          <LoadingIndicator className="min-h-48" />
+          <NewsCardSkeleton count={6} variant="home" showFilterPlaceholder />
         ) : news.length === 0 ? (
           <div className="text-center py-10 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-500 text-sm">
             Hozircha yangiliklar mavjud emas.
@@ -163,18 +163,18 @@ export default function HomePage() {
                       </div>
                     )}
 
-                    <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 mb-2">
                       <span className="bg-slate-100 dark:bg-slate-800 text-amber-600 dark:text-amber-400 font-semibold px-2.5 py-0.5 rounded-md">
                         {item.category}
                       </span>
                       <span>{item.date}</span>
                     </div>
 
-                    <h3 className="font-bold text-base text-slate-900 dark:text-white mb-2 line-clamp-2">
+                    <h3 className="font-bold text-base text-slate-900 dark:text-white mb-2 line-clamp-2 break-words">
                       {item.title}
                     </h3>
 
-                    <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 mb-4">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 mb-4 break-words">
                       {item.shortDesc}
                     </p>
                   </div>
@@ -205,27 +205,27 @@ export default function HomePage() {
           className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100"
         >
           <header className="sticky top-0 z-30 shrink-0 border-b border-slate-800 bg-slate-950 text-white">
-            <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center border border-amber-500/60 text-xs font-black text-amber-400">IIV</span>
-                <div>
-                  <p className="text-xs font-bold uppercase text-white">Xorazm akademik litseyi</p>
-                  <p className="text-[10px] text-slate-400">Yangilik va e’lon</p>
+            <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-amber-500/60 text-xs font-black text-amber-400">IIV</span>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-bold uppercase text-white">Xorazm akademik litseyi</p>
+                  <p className="truncate text-[10px] text-slate-400">Yangilik va e’lon</p>
                 </div>
               </div>
-              <button type="button" onClick={closeSelectedNews} aria-label="Yangilikni yopish" title="Yopish (Esc)" className="flex h-10 w-10 items-center justify-center border border-slate-700 text-lg text-slate-300 transition-colors hover:border-amber-400 hover:text-white">×</button>
+              <button type="button" onClick={closeSelectedNews} aria-label="Yangilikni yopish" title="Yopish (Esc)" className="flex h-10 w-10 shrink-0 items-center justify-center border border-slate-700 text-lg text-slate-300 transition-colors hover:border-amber-400 hover:text-white">×</button>
             </div>
           </header>
 
-          <div className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 gap-8 px-4 py-7 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12">
+          <div className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 gap-8 px-4 py-6 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12">
             <article className="min-w-0 space-y-8" onClick={(event) => event.stopPropagation()}>
               <header className="space-y-4 border-b border-slate-300 pb-7 dark:border-slate-800">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold">
                   <span className="border-l-2 border-amber-500 pl-2 uppercase tracking-wide text-amber-700 dark:text-amber-400">{selectedNews.category}</span>
                   <span className="text-slate-500 dark:text-slate-400">{selectedNews.date}</span>
                 </div>
-                <h1 className="max-w-4xl text-3xl font-black leading-tight text-slate-950 dark:text-white sm:text-4xl lg:text-5xl">{selectedNews.title}</h1>
-                {selectedNews.shortDesc && <p className="max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">{selectedNews.shortDesc}</p>}
+                <h1 className="max-w-4xl text-2xl font-black leading-tight text-slate-950 dark:text-white sm:text-4xl lg:text-5xl break-words">{selectedNews.title}</h1>
+                {selectedNews.shortDesc && <p className="max-w-3xl text-sm sm:text-base lg:text-lg leading-relaxed text-slate-600 dark:text-slate-300 break-words">{selectedNews.shortDesc}</p>}
               </header>
 
               {selectedNews.images?.length ? (
@@ -244,7 +244,7 @@ export default function HomePage() {
                 </section>
               ) : null}
 
-              <section className="max-w-4xl border-l-2 border-amber-500 pl-5 sm:pl-7">
+              <section className="max-w-4xl border-l-2 border-amber-500 pl-4 sm:pl-7 min-w-0">
                 <h2 className="mb-4 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Maqola</h2>
                 {isNewsDetailLoading ? (
                   <p role="status" className="text-sm text-slate-500 dark:text-slate-400">Yangilik matni yuklanmoqda...</p>

@@ -156,10 +156,10 @@ export default function NewsFilters<T extends FilterableNews>({ news, onChange }
       </div>
 
       {filterOpen && (
-        <div className="absolute left-0 right-0 top-14 z-40 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-          <div className="mb-4 flex items-center justify-between">
+        <div className="absolute left-0 right-0 top-14 z-40 rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-2xl max-h-[80vh] overflow-y-auto dark:border-slate-700 dark:bg-slate-900">
+          <div className="mb-4 flex items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">Yangiliklarni filtrlash</h3>
-            <button type="button" onClick={clearFilters} className="text-xs font-semibold text-amber-600 hover:text-amber-500">Tozalash</button>
+            <button type="button" onClick={clearFilters} className="text-xs font-semibold text-amber-600 hover:text-amber-500 shrink-0">Tozalash</button>
           </div>
           <div className="mb-5 flex flex-wrap gap-2">
             <button type="button" onClick={() => setCategory('')} className={`rounded-lg px-3 py-2 text-xs font-semibold ${!category ? 'bg-amber-500 text-slate-950' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>Barchasi</button>
@@ -168,13 +168,13 @@ export default function NewsFilters<T extends FilterableNews>({ news, onChange }
             ))}
           </div>
 
-          <button type="button" onClick={() => setCalendarOpen((open) => !open)} className="flex w-full items-center justify-between rounded-xl border border-slate-200 px-4 py-3 text-left dark:border-slate-700">
+          <button type="button" onClick={() => setCalendarOpen((open) => !open)} className="flex w-full flex-col sm:flex-row sm:items-center justify-between gap-1 rounded-xl border border-slate-200 px-3.5 sm:px-4 py-2.5 sm:py-3 text-left dark:border-slate-700">
             <span className="text-xs font-semibold text-slate-500">Sana oralig‘i</span>
-            <span className="text-sm font-semibold text-slate-900 dark:text-white">{startDate ? `${displayDate(startDate)}${endDate ? ` — ${displayDate(endDate)}` : ' — tugash sanasini tanlang'}` : 'Boshlanish sanasini tanlang'}</span>
+            <span className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white break-words">{startDate ? `${displayDate(startDate)}${endDate ? ` — ${displayDate(endDate)}` : ' — tugash sanasini tanlang'}` : 'Boshlanish sanasini tanlang'}</span>
           </button>
 
           {calendarOpen && (
-            <div className="mx-auto mt-3 max-w-sm rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-950">
+            <div className="mx-auto mt-3 max-w-sm rounded-xl border border-slate-200 bg-white p-3 sm:p-4 dark:border-slate-700 dark:bg-slate-950">
               <div className="mb-4 flex items-center justify-between">
                 <button type="button" aria-label="Oldingi oy" onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1))} className="px-2 text-xl text-slate-500 hover:text-amber-500">‹</button>
                 <span className="text-sm font-bold text-slate-900 dark:text-white">{MONTHS[calendarMonth.getMonth()]} {calendarMonth.getFullYear()}-y.</span>

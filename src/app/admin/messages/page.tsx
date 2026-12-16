@@ -49,7 +49,7 @@ export default function AdminMessagesPage() {
   };
 
   return (
-    <section className="mx-auto max-w-6xl space-y-6 p-5 sm:p-8">
+    <section className="mx-auto max-w-6xl space-y-6 p-4 sm:p-8">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
           <p className="text-xs font-semibold uppercase text-amber-700">IIV Xorazm akademik litseyi</p>
@@ -74,8 +74,8 @@ export default function AdminMessagesPage() {
                 {item.email && <span>Email: <ContactAction kind="email" value={item.email} className="font-medium text-blue-800 underline" /></span>}
               </div>
             </div>
-            <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700">{item.message}</p>
-            <div className="flex gap-2">
+            <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-700">{item.message}</p>
+            <div className="flex flex-wrap gap-2">
               {!item.isRead && <button type="button" onClick={() => void markRead(item.id)} className="rounded border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-50">O'qilgan deb belgilash</button>}
               <button type="button" onClick={() => void remove(item.id)} className="rounded border border-red-200 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50">O'chirish</button>
             </div>

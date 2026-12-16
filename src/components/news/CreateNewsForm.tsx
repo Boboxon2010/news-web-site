@@ -205,7 +205,7 @@ export default function CreateNewsForm() {
   };
 
   return (
-    <section className="mx-auto max-w-4xl space-y-6 p-5 sm:p-8">
+    <section className="mx-auto max-w-4xl space-y-6 p-4 sm:p-8">
       <header className="border-b border-slate-200 pb-5">
         <p className="text-xs font-semibold uppercase text-amber-700">IIV Xorazm akademik litseyi</p>
         <h1 className="mt-1 text-2xl font-bold text-slate-900">{editingId ? 'Yangilikni tahrirlash' : 'Yangi yangilik'}</h1>
@@ -248,10 +248,10 @@ export default function CreateNewsForm() {
           </div>
         </div>
         {videos && videos.length > 0 && <div className="space-y-2">
-          {videos.map((video, index) => <div key={`${video.dataUrl}-${index}`} className="flex items-center gap-3 rounded border border-slate-200 p-2 text-xs">
-            <video src={video.dataUrl} controls preload="metadata" className="h-20 w-32 rounded bg-black" />
+          {videos.map((video, index) => <div key={`${video.dataUrl}-${index}`} className="flex flex-col sm:flex-row sm:items-center gap-3 rounded border border-slate-200 p-2 text-xs">
+            <video src={video.dataUrl} controls preload="metadata" className="h-40 w-full sm:h-20 sm:w-32 shrink-0 rounded bg-black" />
             <span className="min-w-0 flex-1 truncate">{video.name}</span>
-            <button type="button" onClick={() => setVideos((current) => (current || []).filter((_, currentIndex) => currentIndex !== index))} className="text-red-700">Olib tashlash</button>
+            <button type="button" onClick={() => setVideos((current) => (current || []).filter((_, currentIndex) => currentIndex !== index))} className="self-start sm:self-auto text-red-700 shrink-0">Olib tashlash</button>
           </div>)}
         </div>}
         {existingFiles && existingFiles.length > 0 && <div className="space-y-2">

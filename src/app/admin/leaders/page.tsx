@@ -110,7 +110,7 @@ export default function AdminLeadersPage() {
   };
 
   return (
-    <section className="mx-auto max-w-6xl space-y-8 p-5 sm:p-8">
+    <section className="mx-auto max-w-6xl space-y-8 p-4 sm:p-8">
       <header className="border-b border-slate-200 pb-5">
         <p className="text-xs font-semibold uppercase text-amber-700">IIV Xorazm akademik litseyi</p>
         <h1 className="mt-1 text-2xl font-bold text-slate-900">Rahbariyat va xodimlar</h1>
@@ -159,15 +159,19 @@ export default function AdminLeadersPage() {
         {leaders.length === 0 && <p className="py-8 text-sm text-slate-500">Rahbariyat ma'lumotlari hali kiritilmagan.</p>}
         {leaders.length > 0 && visibleLeaders.length === 0 && <p className="py-8 text-sm text-slate-500">Qidiruv bo‘yicha rahbariyat ma’lumoti topilmadi.</p>}
         {visibleLeaders.map((leader) => (
-          <article key={leader.id} className="flex flex-wrap items-center gap-4 py-4">
-            {leader.photoUrl && <img src={leader.photoUrl} alt="" className="h-14 w-14 rounded-full object-cover" />}
-            <div className="min-w-0 flex-1">
-              <h3 className="font-semibold text-slate-900">{leader.name}</h3>
-              <p className="text-sm text-slate-600">{leader.role}</p>
-              {leader.spec && <p className="mt-1 text-sm text-slate-500">{leader.spec}</p>}
+          <article key={leader.id} className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 py-4">
+            <div className="flex items-start sm:items-center gap-4 min-w-0 flex-1">
+              {leader.photoUrl && <img src={leader.photoUrl} alt="" className="h-14 w-14 shrink-0 rounded-full object-cover" />}
+              <div className="min-w-0 flex-1">
+                <h3 className="font-semibold text-slate-900 break-words">{leader.name}</h3>
+                <p className="text-sm text-slate-600 break-words">{leader.role}</p>
+                {leader.spec && <p className="mt-1 text-sm text-slate-500 break-words">{leader.spec}</p>}
+              </div>
             </div>
-            <button type="button" onClick={() => edit(leader)} className="rounded border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100">Tahrirlash</button>
-            <button type="button" onClick={() => remove(leader.id)} className="rounded border border-red-200 px-3 py-2 text-sm text-red-700">O'chirish</button>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={() => edit(leader)} className="rounded border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100">Tahrirlash</button>
+              <button type="button" onClick={() => remove(leader.id)} className="rounded border border-red-200 px-3 py-2 text-sm text-red-700">O'chirish</button>
+            </div>
           </article>
         ))}
       </div>

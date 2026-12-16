@@ -44,7 +44,7 @@ export default function AdminNewsPage() {
   };
 
   return (
-    <section className="mx-auto max-w-6xl space-y-6 p-5 sm:p-8">
+    <section className="mx-auto max-w-6xl space-y-6 p-4 sm:p-8">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
           <p className="text-xs font-semibold uppercase text-amber-700">IIV Xorazm akademik litseyi</p>
@@ -60,15 +60,15 @@ export default function AdminNewsPage() {
           {news.map((item) => (
             <article key={item.id} className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center">
               {item.videos?.[0] ? (
-                <video src={item.videos[0].dataUrl} muted autoPlay loop playsInline preload="metadata" title={item.title} className="h-20 w-28 shrink-0 rounded object-cover" />
+                <video src={item.videos[0].dataUrl} muted autoPlay loop playsInline preload="metadata" title={item.title} className="h-44 w-full sm:h-20 sm:w-28 shrink-0 rounded object-cover" />
               ) : item.images?.[0] ? (
-                <img src={item.images[0]} alt={item.title} className="h-20 w-28 shrink-0 rounded object-cover" />
+                <img src={item.images[0]} alt={item.title} className="h-44 w-full sm:h-20 sm:w-28 shrink-0 rounded object-cover" />
               ) : null}
               <div className="min-w-0 flex-1">
                 <h2 className="truncate font-semibold text-slate-900">{item.title}</h2>
                 <p className="mt-1 text-xs text-slate-500">{item.category} · {item.date}</p>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => router.push(`/admin/news/create?id=${encodeURIComponent(item.id)}`)} className="rounded border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Tahrirlash</button>
                 <button type="button" onClick={() => deleteNews(item.id)} className="rounded border border-red-200 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50">O'chirish</button>
               </div>

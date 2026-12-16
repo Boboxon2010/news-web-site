@@ -2,6 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
+html,
+body {
+	overflow-x: clip;
+	max-width: 100%;
+}
+
+.prose {
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+.prose img,
+.prose video,
+.prose iframe {
+	max-width: 100%;
+	height: auto;
+}
+
+.prose table {
+	display: block;
+	width: 100%;
+	overflow-x: auto;
+}
+
 .dark :is(.admin-shell, .admin-login) .bg-white,
 .dark :is(.admin-shell, .admin-login) .bg-slate-50 {
 	background-color: #0f172a;

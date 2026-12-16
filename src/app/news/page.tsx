@@ -8,6 +8,7 @@ import { getLatestNews, getStoredNews, getNewsCoverImage, NewsItem } from '@/lib
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import NewsFilters from '@/components/news/NewsFilters';
+import NewsCardSkeleton from '@/components/news/NewsCardSkeleton';
 
 export default function NewsPage() {
   const settings = useSiteSettings();
@@ -55,12 +56,12 @@ export default function NewsPage() {
   }, [pageCount]);
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-12 space-y-12 font-sans text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <main className="max-w-7xl mx-auto px-4 py-8 sm:py-12 space-y-8 sm:space-y-12 font-sans text-slate-900 dark:text-slate-100 transition-colors duration-300">
 
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <span className="text-amber-600 dark:text-amber-400 font-semibold text-xs tracking-wider uppercase">Litsey Hayoti</span>
-        <h1 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white">{settings.newsTitle}</h1>
-        <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base">
+        <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900 dark:text-white break-words">{settings.newsTitle}</h1>
+        <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base break-words">
           {settings.newsSubtitle}
         </p>
       </div>
@@ -68,10 +69,10 @@ export default function NewsPage() {
       <NewsFilters news={news} onChange={handleFilteredNews} />
 
       {isLoading ? (
-        <p className="text-center text-sm text-slate-500 dark:text-slate-400">Yangiliklar yuklanmoqda...</p>
+        <NewsCardSkeleton count={6} variant="news" />
       ) : (
       <>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {visibleNews.map((item) => (
           <article
             key={item.id}
@@ -96,12 +97,12 @@ export default function NewsPage() {
                 )}
               </div>
 
-              <div className="p-6 space-y-3">
+              <div className="p-5 sm:p-6 space-y-3">
                 <span className="text-[11px] text-slate-400 font-medium block">{item.date}</span>
-                <h3 className="font-extrabold text-base text-slate-900 dark:text-white line-clamp-2 leading-snug">
+                <h3 className="font-extrabold text-base text-slate-900 dark:text-white line-clamp-2 leading-snug break-words">
                   {item.title}
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">
+                <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed break-words">
                   {item.shortDesc || item.fullContent.replace(/<[^>]*>?/gm, '')}
                 </p>
               </div>
@@ -120,7 +121,7 @@ export default function NewsPage() {
         )}
 
         {filteredNews.length > 15 && (
-          <nav aria-label="Yangiliklar sahifalari" className="flex items-center justify-center gap-2">
+          <nav aria-label="Yangiliklar sahifalari" className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => setPage((currentPage) => Math.max(1, currentPage - 1))}
@@ -171,21 +172,21 @@ export default function NewsPage() {
 
       {/* BATAFSIL MODAL (SLIDER & ZOOM USKUNALARI VA LINKLAR) */}
       {selectedNews && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 max-w-3xl w-full rounded-3xl p-6 md:p-8 space-y-6 max-h-[90vh] overflow-y-auto shadow-2xl relative">
+        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 max-w-3xl w-full rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 max-h-[92vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl relative">
 
             <button
               onClick={() => setSelectedNews(null)}
-              className="absolute top-6 right-6 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm transition-all"
             >
               ✕
             </button>
 
-            <div className="space-y-3 pr-8">
+            <div className="space-y-3 pr-10">
               <span className="bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[11px] font-bold px-3 py-1 rounded-full uppercase">
                 {selectedNews.category}
               </span>
-              <h2 className="text-xl md:text-3xl font-black text-slate-900 dark:text-white leading-tight">
+              <h2 className="text-lg sm:text-xl md:text-3xl font-black text-slate-900 dark:text-white leading-tight break-words">
                 {selectedNews.title}
               </h2>
               <span className="text-xs text-slate-400 block">{selectedNews.date}</span>
@@ -222,10 +223,10 @@ export default function NewsPage() {
                       href={file.dataUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200 hover:border-amber-400 transition-all"
+                      className="flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200 hover:border-amber-400 transition-all"
                     >
-                      <span className="font-semibold">📄 {file.name}</span>
-                      <span className="text-amber-500 font-bold">Yuklab olish ⬇</span>
+                      <span className="font-semibold min-w-0 truncate">📄 {file.name}</span>
+                      <span className="text-amber-500 font-bold shrink-0">Yuklab olish ⬇</span>
                     </a>
                   ))}
                 </div>

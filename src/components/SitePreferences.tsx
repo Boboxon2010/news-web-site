@@ -21,13 +21,13 @@ export default function SitePreferences({ compact = false }: { compact?: boolean
   const labels = controlLabels[language];
 
   return (
-    <div className="flex items-center gap-2" data-no-translate>
+    <div className="flex items-center gap-1.5 sm:gap-2" data-no-translate>
       <button
         type="button"
         onClick={toggleTheme}
         aria-label={theme === 'light' ? labels.switchDark : labels.switchLight}
         title={theme === 'light' ? labels.switchDark : labels.switchLight}
-        className="flex h-9 items-center justify-center gap-2 rounded-full border border-slate-600 bg-slate-800 px-3 text-xs font-bold text-amber-300 transition-colors hover:bg-slate-700"
+        className="flex h-8 sm:h-9 items-center justify-center gap-2 rounded-full border border-slate-600 bg-slate-800 px-2.5 sm:px-3 text-xs font-bold text-amber-300 transition-colors hover:bg-slate-700"
       >
         <span aria-hidden="true">{theme === 'light' ? '🌙' : '☀️'}</span>
         {!compact && <span className="hidden sm:inline">{theme === 'light' ? labels.dark : labels.light}</span>}
@@ -39,7 +39,7 @@ export default function SitePreferences({ compact = false }: { compact?: boolean
         aria-label={labels.language}
         value={language}
         onChange={(event) => setLanguage(event.target.value as SiteLanguage)}
-        className={`h-9 rounded-full border border-slate-600 bg-slate-800 px-3 text-xs font-bold text-white outline-none transition-colors hover:bg-slate-700 ${compact ? 'w-[4.5rem]' : 'w-[7.5rem]'}`}
+        className={`h-8 sm:h-9 rounded-full border border-slate-600 bg-slate-800 px-2.5 sm:px-3 text-xs font-bold text-white outline-none transition-colors hover:bg-slate-700 ${compact ? 'w-[4.5rem]' : 'w-[6.25rem] sm:w-[7.5rem]'}`}
       >
         {languages.map((item) => <option key={item.code} value={item.code}>{item.name}</option>)}
       </select>

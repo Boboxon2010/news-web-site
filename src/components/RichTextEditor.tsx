@@ -60,7 +60,7 @@ export default function RichTextEditor({ value, onChange, placeholder = "Matnni 
 
   return (
     <div className="border border-slate-300 dark:border-slate-700 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm focus-within:border-amber-400 transition-all">
-      <div onMouseDown={saveSelection} className="flex items-center gap-1 border-b border-slate-200 bg-slate-100 p-2 text-slate-700 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-200">
+      <div onMouseDown={saveSelection} className="flex flex-wrap items-center gap-1 border-b border-slate-200 bg-slate-100 p-2 text-slate-700 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-200">
         <button type="button" onClick={() => execCommand('bold')} title="Qalin" aria-label="Qalin" className="flex h-8 w-8 items-center justify-center rounded border border-slate-300 font-black hover:bg-slate-200 dark:border-slate-600 dark:hover:bg-slate-700">B</button>
         <button type="button" onClick={() => execCommand('italic')} title="Kursiv" aria-label="Kursiv" className="flex h-8 w-8 items-center justify-center rounded border border-slate-300 font-serif italic hover:bg-slate-200 dark:border-slate-600 dark:hover:bg-slate-700">I</button>
         <button type="button" onClick={() => execCommand('underline')} title="Tagiga chizish" aria-label="Tagiga chizish" className="flex h-8 w-8 items-center justify-center rounded border border-slate-300 underline hover:bg-slate-200 dark:border-slate-600 dark:hover:bg-slate-700">U</button>
@@ -73,6 +73,7 @@ export default function RichTextEditor({ value, onChange, placeholder = "Matnni 
       <div
         ref={editorRef}
         contentEditable
+        data-no-translate
         onInput={handleInput}
         onMouseUp={saveSelection}
         onKeyUp={saveSelection}

@@ -49,11 +49,11 @@ export default function AboutPage() {
   );
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-12 space-y-16 font-sans">
+    <main className="max-w-7xl mx-auto px-4 py-8 sm:py-12 space-y-10 sm:space-y-16 font-sans">
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <span className="text-amber-600 dark:text-amber-400 font-semibold text-xs tracking-wider uppercase">Tashkilot Haqida</span>
-        <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white">{heroTitle}</h1>
-        <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base leading-relaxed">
+        <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white break-words">{heroTitle}</h1>
+        <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base leading-relaxed break-words">
           {settings.aboutSubtitle}
         </p>
       </div>
@@ -91,8 +91,8 @@ export default function AboutPage() {
                 {visibleLeaders.map((item) => {
               const hasPhoto = Boolean(item.photoUrl && item.photoUrl.trim() !== '');
               return (
-                <div key={item.id} className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-md hover:shadow-xl transition-all flex flex-col justify-between space-y-4">
-                  <div className="flex items-start gap-4">
+                <div key={item.id} className="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 dark:border-slate-800 shadow-md hover:shadow-xl transition-all flex flex-col justify-between space-y-4">
+                  <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
                     {hasPhoto ? (
                       <Image
                         src={item.photoUrl}
@@ -102,15 +102,15 @@ export default function AboutPage() {
                         quality={75}
                         loading="lazy"
                         unoptimized={item.photoUrl.startsWith('data:')}
-                        className="w-20 h-20 rounded-2xl object-cover border-2 border-amber-500/40 shrink-0"
+                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-amber-500/40 shrink-0"
                       />
                     ) : null}
-                    <div className="space-y-1">
-                      <h3 className={`font-black text-slate-900 dark:text-white ${hasPhoto ? 'text-base' : 'text-xl text-amber-600 dark:text-amber-400'}`}>
+                    <div className="space-y-1 min-w-0 flex-1">
+                      <h3 className={`font-black text-slate-900 dark:text-white break-words ${hasPhoto ? 'text-base' : 'text-lg sm:text-xl text-amber-600 dark:text-amber-400'}`}>
                         {item.name}
                       </h3>
-                      <p className="text-xs text-amber-600 dark:text-amber-400 font-semibold">{item.role}</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{item.spec}</p>
+                      <p className="text-xs text-amber-600 dark:text-amber-400 font-semibold break-words">{item.role}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed break-words">{item.spec}</p>
                     </div>
                   </div>
                 </div>

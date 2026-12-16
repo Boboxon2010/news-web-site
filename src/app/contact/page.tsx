@@ -64,49 +64,49 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-12 space-y-12 font-sans text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <main className="max-w-7xl mx-auto px-4 py-8 sm:py-12 space-y-8 sm:space-y-12 font-sans text-slate-900 dark:text-slate-100 transition-colors duration-300">
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <span className="text-amber-600 dark:text-amber-400 font-semibold text-xs tracking-wider uppercase">Bog'lanish</span>
-        <h1 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white">Biz Bilan Aloqaga Chiqing</h1>
+        <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900 dark:text-white break-words">Biz Bilan Aloqaga Chiqing</h1>
         <p className="text-slate-600 dark:text-slate-300 text-sm md:text-base">
           Litsey ma'muriyatiga savol, taklif yoki murojaatlaringizni yo'llashingiz mumkin.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-5 space-y-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-lg space-y-2">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-lg space-y-2 min-w-0">
             <div className="text-2xl">📍</div>
             <h3 className="font-bold text-base text-slate-900 dark:text-white">Manzilimiz</h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400"><AddressLink address={settings.address || 'Xorazm viloyati, Urganch shahri'} className="hover:text-amber-500 hover:underline" /></p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 break-words"><AddressLink address={settings.address || 'Xorazm viloyati, Urganch shahri'} className="hover:text-amber-500 hover:underline" /></p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-lg space-y-2">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-lg space-y-2 min-w-0">
             <div className="text-2xl">📞</div>
             <h3 className="font-bold text-base text-slate-900 dark:text-white">Telefon raqam</h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400">{settings.phone ? <ContactAction kind="phone" value={settings.phone} /> : 'Ma’lumot kiritilmagan'}</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 break-words">{settings.phone ? <ContactAction kind="phone" value={settings.phone} /> : 'Ma’lumot kiritilmagan'}</p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-lg space-y-2">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-lg space-y-2 min-w-0">
             <div className="text-2xl">✉️</div>
             <h3 className="font-bold text-base text-slate-900 dark:text-white">Elektron pochta</h3>
-            <p className="text-xs text-amber-600 dark:text-amber-400 font-bold">{settings.email ? <ContactAction kind="email" value={settings.email} /> : 'Ma’lumot kiritilmagan'}</p>
+            <p className="text-xs text-amber-600 dark:text-amber-400 font-bold break-all">{settings.email ? <ContactAction kind="email" value={settings.email} /> : 'Ma’lumot kiritilmagan'}</p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-lg space-y-2">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-lg space-y-2 min-w-0">
             <div className="text-2xl">🕒</div>
             <h3 className="font-bold text-base text-slate-900 dark:text-white">Ish Vaqti</h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400">{settings.workingHours || 'Ma’lumot kiritilmagan'}</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 break-words">{settings.workingHours || 'Ma’lumot kiritilmagan'}</p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-lg space-y-2">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-lg space-y-2 min-w-0 sm:col-span-2 lg:col-span-1">
             <div className="text-2xl">✉️</div>
             <h3 className="font-bold text-base text-slate-900 dark:text-white">Pochta indeksi</h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400">{settings.postalCode || 'Ma’lumot kiritilmagan'}</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 break-words">{settings.postalCode || 'Ma’lumot kiritilmagan'}</p>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 rounded-3xl shadow-xl space-y-5">
+        <form onSubmit={handleSubmit} className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-8 rounded-2xl sm:rounded-3xl shadow-xl space-y-5 min-w-0">
           <h3 className="font-bold text-xl text-slate-900 dark:text-white">Onlayn Murojaat Yuborish</h3>
 
           {formSent && (

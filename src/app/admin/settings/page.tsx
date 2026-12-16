@@ -98,7 +98,7 @@ export default function AdminSettingsPage() {
   };
 
   return (
-    <section className="mx-auto max-w-4xl space-y-6 p-5 sm:p-8">
+    <section className="mx-auto max-w-4xl space-y-6 p-4 sm:p-8">
       <header className="border-b border-slate-200 pb-5">
         <p className="text-xs font-semibold uppercase text-amber-700">IIV Xorazm akademik litseyi</p>
         <h1 className="mt-1 text-2xl font-bold text-slate-900">Sayt sozlamalari</h1>
@@ -114,7 +114,7 @@ export default function AdminSettingsPage() {
             )}
           </label>
         ))}
-        <div className="flex items-center gap-3 sm:col-span-2">
+        <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
           <button className="rounded bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700">Sozlamalarni saqlash</button>
           {saved && <span role="status" className="text-sm text-emerald-700">Saqlandi</span>}
           {error && <span role="alert" className="text-sm text-red-700">{error}</span>}
