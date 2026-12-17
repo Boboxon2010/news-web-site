@@ -28,6 +28,14 @@ export default function Footer() {
           <p className="text-xs text-slate-400 mt-3 leading-relaxed">
             © {new Date().getFullYear()} O'zbekiston Respublikasi Ichki ishlar vazirligi Xorazm akademik litseyi. Barcha huquqlar himoyalangan.
           </p>
+          <a
+            href="https://boboxon2010.github.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block mt-2 text-xs text-slate-400 underline decoration-slate-600 underline-offset-2 transition-colors hover:text-amber-400"
+          >
+            Developer bilan tanishish
+          </a>
         </div>
       </div>
     </footer>
